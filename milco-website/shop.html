@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All Products — MILCO Lesotho</title>
+    <meta name="description" content="Browse our full collection of authentic Basotho products. Filter by Food, Skincare, or Crafts.">
+    <meta name="keywords" content="Made in Lesotho, MILCO, local products, honey, crafts, Maseru, Lesotho shopping">
+    <meta property="og:title" content="Shop Local Lesotho Products — MILCO">
+    <meta property="og:description" content="Authentic Basotho products including honey, peanut butter, and handmade crafts.">
+    <meta name="author" content="MILCO Lesotho">
+    <link rel="canonical" href="shop.html">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo-container">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 2C10.0589 2 2 10.0589 2 20C2 29.9411 10.0589 38 20 38C29.9411 38 38 29.9411 38 20C38 10.0589 29.9411 20 20 2ZM26.4142 13.5858C28.1716 15.3431 28.1716 18.1883 26.4142 19.9457L20 26.3599L13.5858 19.9457C11.8284 18.1883 11.8284 15.3431 13.5858 13.5858C15.3431 11.8284 18.1883 11.8284 19.9457 13.5858L20 13.6401L20.0543 13.5858C21.8117 11.8284 24.6569 11.8284 26.4142 13.5858Z" fill="#1B4332"/>
+            </svg>
+            <div class="logo-text">
+                <h1>MILCO</h1>
+                <p>Made in Lesotho</p>
+            </div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="index.html#new-arrivals">New Arrivals</a></li>
+                <li><a href="stakeholders.html">Stakeholders</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <a href="notifications.html" class="icon-btn">
+                <i class="fa fa-bell"></i>
+                <span id="notif-badge" class="badge-count">0</span>
+            </a>
+            <a href="cart.html" class="icon-btn">
+                <i class="fa fa-shopping-bag"></i>
+                <span id="cart-count" class="badge-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- SHOP CONTENT -->
+    <main style="padding: 60px 5%;">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h1 style="font-size: 48px; margin-bottom: 10px;">Our Products</h1>
+            <p id="product-count" style="color: var(--muted); font-size: 18px;">Showing all products</p>
+        </div>
+
+        <!-- FILTER & SORT BAR -->
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 40px; padding: 20px; background: var(--white); border-radius: 12px; box-shadow: var(--shadow);">
+            <div id="filter-bar" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-outline active" onclick="filterProducts('All', this)">All</button>
+                <button class="btn btn-outline" onclick="filterProducts('Food', this)">Food</button>
+                <button class="btn btn-outline" onclick="filterProducts('Skincare', this)">Skincare</button>
+                <button class="btn btn-outline" onclick="filterProducts('Crafts', this)">Crafts</button>
+                <button class="btn btn-outline" onclick="filterProducts('New', this)">New Arrivals</button>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <label for="sort-select" style="font-weight: 500;">Sort by:</label>
+                <select id="sort-select" onchange="sortProducts(this.value)" style="padding: 10px 15px; border-radius: 8px; border: 1px solid #ddd; font-family: var(--font-body);">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price Low → High</option>
+                    <option value="price-high">Price High → Low</option>
+                    <option value="name-az">Name A-Z</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div id="shop-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px;">
+            <!-- Rendered via JS -->
+        </div>
+
+        <!-- RECOMMENDATIONS SECTION -->
+        <section style="margin-top: 100px; padding-top: 60px; border-top: 1px solid rgba(27, 67, 50, 0.1);">
+            <h2 id="recommendation-heading" style="text-align: center; margin-bottom: 40px; font-size: 32px;">Recommended For You</h2>
+            <div id="recommendations" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <div class="logo-container">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 2C10.0589 2 2 10.0589 2 20C2 29.9411 10.0589 38 20 38C29.9411 38 38 29.9411 38 20C38 10.0589 29.9411 20 20 2ZM26.4142 13.5858C28.1716 15.3431 28.1716 18.1883 26.4142 19.9457L20 26.3599L13.5858 19.9457C11.8284 18.1883 11.8284 15.3431 13.5858 13.5858C15.3431 11.8284 18.1883 11.8284 19.9457 13.5858L20 13.6401L20.0543 13.5858C21.8117 11.8284 24.6569 11.8284 26.4142 13.5858Z" fill="#F5F0E8"/>
+                    </svg>
+                    <div class="logo-text">
+                        <h1>MILCO</h1>
+                        <p>Made in Lesotho</p>
+                    </div>
+                </div>
+                <p>Supporting local artisans since 2020.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="stakeholders.html">Stakeholders</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p><i class="fa fa-phone"></i> +266 5892 1648</p>
+                <p><i class="fa fa-map-marker-alt"></i> Sefika Complex, Maseru</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 MILCO Lesotho &middot; Founded by NUL Innovation Hub</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let currentProducts = [...productsData];
+        const grid = document.getElementById('shop-grid');
+
+        function renderProducts(products) {
+            grid.innerHTML = products.map(p => createProductCard(p)).join('');
+            document.getElementById('product-count').textContent = `Showing ${products.length} product${products.length === 1 ? '' : 's'}`;
+            initAnimations();
+        }
+
+        function filterProducts(category, btn) {
+            // Update Active State
+            document.querySelectorAll('#filter-bar .btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (category === 'All') {
+                currentProducts = [...productsData];
+            } else if (category === 'New') {
+                currentProducts = productsData.filter(p => p.isNew);
+            } else {
+                currentProducts = productsData.filter(p => p.category === category);
+            }
+            renderProducts(currentProducts);
+        }
+
+        function sortProducts(criteria) {
+            if (criteria === 'price-low') {
+                currentProducts.sort((a, b) => a.price - b.price);
+            } else if (criteria === 'price-high') {
+                currentProducts.sort((a, b) => b.price - a.price);
+            } else if (criteria === 'name-az') {
+                currentProducts.sort((a, b) => a.name.localeCompare(b.name));
+            } else {
+                currentProducts = [...productsData];
+            }
+            renderProducts(currentProducts);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check for URL parameters (e.g., from Home page categories)
+            const urlParams = new URLSearchParams(window.location.search);
+            const cat = urlParams.get('cat');
+            if (cat) {
+                const btn = Array.from(document.querySelectorAll('#filter-bar .btn'))
+                    .find(b => b.textContent.toLowerCase().includes(cat.toLowerCase()));
+                if (btn) filterProducts(cat.charAt(0).toUpperCase() + cat.slice(1), btn);
+            } else {
+                renderProducts(productsData);
+            }
+        });
+    </script>
+</body>
+</html>
